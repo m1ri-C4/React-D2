@@ -18,7 +18,9 @@ function BookFilters(props) {
                 <Col md={4}>
                     <Form.Group className='mb-2' controlId='maxPrice'>
                         <Form.Label>Prezzo massimo</Form.Label>
-                        <Form.Select>
+                        <Form.Select
+                            value={props.maxPrice}
+                            onChange={(e) => props.changeMaxPrice(e.target.value)}>
                             <option value="all">Tutti</option>
                             <option value="10">Fino a 10€</option>
                             <option value="15">Fino a 15€</option>

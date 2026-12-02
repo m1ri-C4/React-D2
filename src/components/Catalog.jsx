@@ -18,8 +18,15 @@ class Catalog extends Component {
     render() {
         const textSearch = this.state.query.trim().toLowerCase();
         const selectedBook = fantasy.filter((item) => item.title.toLowerCase().includes(textSearch));
+        const filteredBooks = selectedBook.filter((item) => {
+            if (this.state.maxPrice === 'all') {
+                return true;
+            } else {
+                return item.price <= Number(this.state.maxPrice);
+            }
+        });
 
-        const price = selectedBook.toSorted((a, b) => {
+        const price = filteredBooks.toSorted((a, b) => {
             if (this.state.order === 'asc') {
                 return a.price - b.price;
             } else if (this.state.order === 'desc') {
@@ -32,12 +39,20 @@ class Catalog extends Component {
         return (
             <section className='mt-4'>
                 <BookFilters
+                    //button group
                     order={this.state.order}
                     changeOrder={(value) => this.setState({ order: value })}
+
+                    //search
                     query={this.state.query}
                     changeQuery={(value) => this.setState({ query: value })}
+
+                    //select
+                    maxPrice= {this.state.maxPrice}
+                    changeMaxPrice= {(value) => this.setState({ maxPrice: value })}
                 />
-                <Row className="g-4 mt-2">
+                <p className="text-muted"> {price.length} libri trovati </p>
+                <Row className="g-4">
                     {price.map((book) => (
                         <Col key={book.asin} xs={12} sm={6} md={4} lg={3}>
                             <Card className="h-100">

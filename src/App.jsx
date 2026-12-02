@@ -10,8 +10,8 @@ function App() {
   return (
     <>
       <Navigation as='header' />
-      <Hero />
       <Container as='main' >
+        <Hero />
         <Catalog />
       </Container>
       <Footer as='footer' />
