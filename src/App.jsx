@@ -8,14 +8,14 @@ import Catalog from './components/Catalog';
 
 function App() {
   return (
-    <>
+    <div className="d-flex flex-column min-vh-100">
       <Navigation as='header' />
-      <Container as='main' >
+      <Container as='main' className="flex-grow-1">
         <Hero />
         <Catalog />
       </Container>
       <Footer as='footer' />
-    </>
+    </div>
   )
 }
 
