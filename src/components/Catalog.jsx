@@ -1,5 +1,6 @@
 import { Component } from "react";
-import { Row, Col, Card, Button, ButtonGroup } from "react-bootstrap";
+import BookFilters from "./BookFilters";
+import { Row, Col, Card } from "react-bootstrap";
 import fantasy from "../data/fantasy.json";
 
 const euro = new Intl.NumberFormat('it-IT', {
@@ -10,10 +11,15 @@ const euro = new Intl.NumberFormat('it-IT', {
 class Catalog extends Component {
     state = {
         order: 'asc',
+        query: '',
+        maxPrice: 'all'
     };
 
     render() {
-        const price = fantasy.toSorted((a, b) => {
+        const textSearch = this.state.query.trim().toLowerCase();
+        const selectedBook = fantasy.filter((item) => item.title.toLowerCase().includes(textSearch));
+
+        const price = selectedBook.toSorted((a, b) => {
             if (this.state.order === 'asc') {
                 return a.price - b.price;
             } else if (this.state.order === 'desc') {
@@ -23,38 +29,14 @@ class Catalog extends Component {
             }
         }
         );
-
         return (
             <section className='mt-4'>
-                <ButtonGroup className='mb-3'>
-                    <Button
-                        variant={
-                            this.state.order === 'alf' ? 'dark' : 'outline-dark'
-                        }
-                        onClick={() => this.setState({ order: 'alf' })}
-                    >
-                        Titolo
-                    </Button>
-                    <Button
-                        variant={
-                            this.state.order === 'asc' ? 'dark' : 'outline-dark'
-                        }
-                        onClick={() => this.setState({ order: 'asc' })}
-                    >
-                        Prezzo ↑
-                    </Button>
-                    <Button
-                        variant={
-                            this.state.order === 'desc'
-                                ? 'dark'
-                                : 'outline-dark'
-                        }
-                        onClick={() => this.setState({ order: 'desc' })}
-                    >
-                        Prezzo ↓
-                    </Button>
-                </ButtonGroup>
-
+                <BookFilters
+                    order={this.state.order}
+                    changeOrder={(value) => this.setState({ order: value })}
+                    query={this.state.query}
+                    changeQuery={(value) => this.setState({ query: value })}
+                />
                 <Row className="g-4 mt-2">
                     {price.map((book) => (
                         <Col key={book.asin} xs={12} sm={6} md={4} lg={3}>
