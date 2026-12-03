@@ -1,5 +1,6 @@
 import { Component } from "react";
 import BookFilters from "./BookFilters";
+import BookModal from "./BookModal";
 import { Row, Col, Card } from "react-bootstrap";
 import fantasy from "../data/fantasy.json";
 
@@ -12,13 +13,19 @@ class Catalog extends Component {
     state = {
         order: 'asc',
         query: '',
-        maxPrice: 'all'
+        maxPrice: 'all',
+        showModal: false, //modale chiusa o aperta
+        selectedBook: null,
     };
+
+    openModal = (book) => { this.setState({ showModal: true, selectedBook: book }); };
+
+    closeModal = () => { this.setState({ showModal: false, selectedBook: null }); };
 
     render() {
         const textSearch = this.state.query.trim().toLowerCase();
-        const selectedBook = fantasy.filter((item) => item.title.toLowerCase().includes(textSearch));
-        const filteredBooks = selectedBook.filter((item) => {
+        const searchedBooks = fantasy.filter((item) => item.title.toLowerCase().includes(textSearch));
+        const filteredBooks = searchedBooks.filter((item) => {
             if (this.state.maxPrice === 'all') {
                 return true;
             } else {
@@ -48,14 +55,17 @@ class Catalog extends Component {
                     changeQuery={(value) => this.setState({ query: value })}
 
                     //select
-                    maxPrice= {this.state.maxPrice}
-                    changeMaxPrice= {(value) => this.setState({ maxPrice: value })}
+                    maxPrice={this.state.maxPrice}
+                    changeMaxPrice={(value) => this.setState({ maxPrice: value })}
                 />
                 <p className="text-muted"> {price.length} libri trovati </p>
                 <Row className="g-4">
                     {price.map((book) => (
                         <Col key={book.asin} xs={12} sm={6} md={4} lg={3}>
-                            <Card className="h-100">
+                            <Card className={`h-100 ${this.state.selectedBook?.asin === book.asin //confronto l'asin  del libro selezionato con quello della card corrente
+                                ? 'border-danger border-3'
+                                : ''}`}
+                                onClick={() => this.openModal(book)}>
                                 <Card.Img
                                     variant="top"
                                     src={book.img}
@@ -71,6 +81,11 @@ class Catalog extends Component {
                         </Col>
                     ))}
                 </Row>
+                <BookModal
+                    show={this.state.showModal}
+                    handleClose={this.closeModal}
+                    book={this.state.selectedBook}
+                />
             </section>
         );
     }
