@@ -1,4 +1,5 @@
 import { Button, Modal } from "react-bootstrap";
+import GetComment from "./GetComment";
 
 function BookModal({ show, handleClose, book }) {
     return (
@@ -16,8 +17,7 @@ function BookModal({ show, handleClose, book }) {
             </Modal.Header>
 
             <Modal.Body>
-                <h4>Recensioni</h4>
-                <p>Qui inseriremo le recensioni del libro.</p>
+                {book && <GetComment asin={book.asin} />}
             </Modal.Body>
 
             <Modal.Footer>
