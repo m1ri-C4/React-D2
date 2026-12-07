@@ -12,7 +12,7 @@ class GetComment extends Component {
     };
 
     getComments = async () => {
-        this.setState({ isLoading: true, fetchError: null });
+        this.setState({ comments: [], isLoading: true, fetchError: null });
 
         try {
             const response = await fetch(APIURL + this.props.asin, {
@@ -51,9 +51,29 @@ class GetComment extends Component {
         }
     };
 
-    componentDidMount() { this.getComments(); }
+    componentDidMount() {
+        if (this.props.asin) {
+            this.getComments();
+        }
+    }
+
+    componentDidUpdate(prevProps) {
+        if (
+            prevProps.asin !== this.props.asin &&
+            this.props.asin
+        ) {
+            this.getComments();
+        }
+    }
 
     render() {
+        if (!this.props.asin) {
+            return (
+                <Alert variant="secondary">
+                    Seleziona un libro per visualizzare le recensioni.
+                </Alert>
+            );
+        }
         return (
             <div>
                 <h4>Recensioni</h4>
@@ -64,7 +84,7 @@ class GetComment extends Component {
 
                 {!this.state.isLoading && !this.state.fetchError && (<CommentList comments={this.state.comments} deleteComment={this.deleteComment} />)} {/*se il caricamento è terminato e non ci sono errori, mostra la lista delle recensioni */}
 
-                <PostComment asin={this.props.asin} refresh={this.getComments} />
+                <PostComment key={this.props.asin} asin={this.props.asin} refresh={this.getComments} />
             </div>
         );
     }

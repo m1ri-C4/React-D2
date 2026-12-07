@@ -1,6 +1,6 @@
 import { Component } from "react";
 import BookFilters from "./BookFilters";
-import BookModal from "./BookModal";
+import GetComment from "./GetComment";
 import { Row, Col, Card } from "react-bootstrap";
 import fantasy from "../data/fantasy.json";
 
@@ -14,13 +14,11 @@ class Catalog extends Component {
         order: 'asc',
         query: '',
         maxPrice: 'all',
-        showModal: false, //modale chiusa o aperta
+
         selectedBook: null,
     };
 
-    openModal = (book) => { this.setState({ showModal: true, selectedBook: book }); };
-
-    closeModal = () => { this.setState({ showModal: false, selectedBook: null }); };
+    selectBook = (book) => { this.setState({ selectedBook: book }); };
 
     render() {
         const textSearch = this.state.query.trim().toLowerCase();
@@ -59,33 +57,40 @@ class Catalog extends Component {
                     changeMaxPrice={(value) => this.setState({ maxPrice: value })}
                 />
                 <p className="text-muted"> {price.length} libri trovati </p>
-                <Row className="g-4">
-                    {price.map((book) => (
-                        <Col key={book.asin} xs={12} sm={6} md={4} lg={3}>
-                            <Card className={`h-100 ${this.state.selectedBook?.asin === book.asin //confronto l'asin  del libro selezionato con quello della card corrente
-                                ? 'border-danger border-3'
-                                : ''}`}
-                                onClick={() => this.openModal(book)}>
-                                <Card.Img
-                                    variant="top"
-                                    src={book.img}
-                                    className="book-img"
-                                />
-                                <Card.Body>
-                                    <Card.Title>{book.title}</Card.Title>
-                                    <Card.Text>
-                                        {euro.format(book.price)}
-                                    </Card.Text>
-                                </Card.Body>
-                            </Card>
-                        </Col>
-                    ))}
+
+                <Row>
+                    {/* Colonna dei libri */}
+                    <Col xs={12} md={8}>
+                        <Row className="g-4">
+                            {price.map((book) => (
+                                <Col key={book.asin} xs={12} sm={6} lg={4}>
+                                    <Card
+                                        className={`h-100 ${this.state.selectedBook?.asin === book.asin ? 'border-danger border-3': '' }`}
+                                        onClick={() => this.selectBook(book)}
+                                    >
+                                        <Card.Img
+                                            variant="top"
+                                            src={book.img}
+                                            className="book-img"
+                                        />
+                                        <Card.Body>
+                                            <Card.Title>{book.title}</Card.Title>
+                                            <Card.Text>
+                                                {euro.format(book.price)}
+                                            </Card.Text>
+                                        </Card.Body>
+                                    </Card>
+                                </Col>
+                            ))}
+                        </Row>
+                    </Col>
+
+                    {/* Colonna delle recensioni */}
+                    <Col xs={12} md={4}>
+                        <GetComment asin={this.state.selectedBook?.asin} />
+                    </Col>
                 </Row>
-                <BookModal
-                    show={this.state.showModal}
-                    handleClose={this.closeModal}
-                    book={this.state.selectedBook}
-                />
+
             </section>
         );
     }
