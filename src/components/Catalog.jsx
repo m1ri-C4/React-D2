@@ -65,7 +65,7 @@ class Catalog extends Component {
                             {price.map((book) => (
                                 <Col key={book.asin} xs={12} sm={6} lg={4}>
                                     <Card
-                                        className={`h-100 ${this.state.selectedBook?.asin === book.asin ? 'border-danger border-3': '' }`}
+                                        className={`h-100 ${this.state.selectedBook?.asin === book.asin ? 'border-danger border-3' : ''}`}
                                         onClick={() => this.selectBook(book)}
                                     >
                                         <Card.Img
@@ -87,7 +87,9 @@ class Catalog extends Component {
 
                     {/* Colonna delle recensioni */}
                     <Col xs={12} md={4}>
-                        <GetComment asin={this.state.selectedBook?.asin} />
+                        <div className="sticky-top pt-3">
+                            <GetComment asin={this.state.selectedBook?.asin} />
+                        </div>
                     </Col>
                 </Row>
 
